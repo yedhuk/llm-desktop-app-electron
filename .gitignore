@@ -1,0 +1,23 @@
+# Environment / secrets
+.env
+backend/settings.json
+
+# Node
+node_modules/
+frontend/node_modules/
+dist/
+
+# Python
+backend/.venv/
+backend/__pycache__/
+backend/*.pyc
+backend/dist/
+backend/build/
+*.spec
+
+# Frontend build
+frontend/dist/
+
+# OS
+.DS_Store
+Thumbs.db

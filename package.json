@@ -1,0 +1,40 @@
+{
+  "name": "pdf-outline-extractor",
+  "version": "1.0.0",
+  "description": "Desktop app to extract PDF outlines using Azure OpenAI",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev:backend": "cd backend && source .venv/bin/activate && python3 main.py",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev": "concurrently -k -n BACKEND,FRONTEND,ELECTRON -c blue,green,yellow \"npm run dev:backend\" \"npm run dev:frontend\" \"wait-on http://localhost:5173 && wait-on http://localhost:8765/health && electron .\"",
+    "build:frontend": "cd frontend && npm run build",
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8",
+    "wait-on": "^8.0.1"
+  },
+  "build": {
+    "appId": "com.pdf-outline-extractor",
+    "productName": "PDF Outline Extractor",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron/**/*",
+      "frontend/dist/**/*",
+      "backend/dist/**/*"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  }
+}
